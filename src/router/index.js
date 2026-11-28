@@ -7,8 +7,8 @@ import NotFound from '@/views/404.vue'
 //路由表
 const routes = [
 	{ path: '/', component: LocalizedPage, props: { page: 'home' } }, //主页
-	{ path: '/login', component: LocalizedPage, props: { page: 'login' } },
-	{ path: '/reg', component: LocalizedPage, props: { page: 'reg' } },
+	{ path: '/login', component: () => import('@/views/login.vue')  },
+	{ path: '/reg', component: () => import('@/views/reg.vue') },
 	{ path: '/@:username', component: () => import('@/views/profile.vue') },
 	{ path: '/profile', component: () => import('@/views/profile.vue') },
 	{ path: '/about', component: LocalizedPage, props: { page: 'about' } }, //关于我们

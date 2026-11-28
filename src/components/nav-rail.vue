@@ -11,7 +11,7 @@ import navList from './nav.vue'
 		</m3e-icon-button>
 		<m3e-fab size="small">
 			<m3e-icon name="edit"></m3e-icon>
-			<span slot="label">Extended</span>
+			<span slot="label">投稿（建设中）</span>
 		</m3e-fab>
 		<navList />
 	</m3e-nav-rail>

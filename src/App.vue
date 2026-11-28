@@ -51,8 +51,7 @@ onMounted(() => {
 	width: 100%;
 }
 main {
-	max-width: 100%;
-	padding: 10px;
+	width: 100%;
 }
 .header,
 .nav-rail {
