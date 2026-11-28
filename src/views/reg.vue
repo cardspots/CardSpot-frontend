@@ -1,6 +1,15 @@
+<style scoped>
+.search-form {
+	margin: 0 auto;
+	width: 60%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+</style>
 <template>
-	<h1>注册</h1>
 	<form @submit.prevent="handleSubmit" class="search-form">
+		<h1>注册</h1>
 		<m3e-form-field variant="outlined">
 			<label slot="label" for="fld">用户名</label>
 			<input id="fld" v-model="name" type="text" />
@@ -11,19 +20,18 @@
 		</m3e-form-field>
 		<m3e-form-field variant="outlined">
 			<label slot="label" for="fld">密码</label>
-			<input id="fld" v-model="passwd" type="text" />
+			<input id="fld" v-model="passwd" type="password" />
 		</m3e-form-field>
 		<m3e-form-field variant="outlined">
 			<label slot="label" for="fld">确认密码</label>
-			<input id="fld" v-model="passwd_verify" type="text" />
+			<input id="fld" v-model="passwd_verify" type="password" />
 		</m3e-form-field>
-		<button type="submit" :disabled="loading">
+		<div id="turnstile-container"></div>
+		<p v-if="message">{{ message }}</p>
+		<m3e-button type="submit" :disabled="loading" variant="filled">
 			{{ loading ? '提交中...' : '提交' }}
-		</button>
+		</m3e-button>
 	</form>
-	<p v-if="message">{{ message }}</p>
-
-	<div id="turnstile-container"></div>
 </template>
 
 <script setup>

@@ -97,7 +97,6 @@ import {
 	CONTRAST,
 	BANNER_HEIGHT,
 } from '@/utils/setting'
-import Cookies from 'js-cookie'
 import '@m3e/web/segmented-button'
 import '@m3e/web/dialog'
 
@@ -105,11 +104,7 @@ const { locale } = useI18n()
 
 //locale.value = LANG.value
 
-const langs = [
-	{ code: 'zhcn', label: '简体中文' },
-	{ code: 'enuk', label: 'English UK' },
-	{ code: 'ja', label: '日本語' },
-]
+const langs = [{ code: 'zhcn', label: '简体中文' }]
 const schemes = [
 	{ code: 'light', label: 'light' },
 	{ code: 'auto', label: 'auto' },

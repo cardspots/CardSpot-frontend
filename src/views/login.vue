@@ -1,6 +1,15 @@
+<style scoped>
+.search-form {
+	margin: 0 auto;
+	width: 60%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+</style>
 <template>
-	<h1>登录</h1>
 	<form @submit.prevent="handleSubmit" class="search-form">
+		<h1>登录</h1>
 		<m3e-form-field variant="outlined">
 			<label slot="label" for="fld">邮箱</label>
 			<input id="fld" v-model="email" type="text" />
@@ -9,12 +18,11 @@
 			<label slot="label" for="fld">密码</label>
 			<input id="fld" v-model="passwd" type="password" />
 		</m3e-form-field>
-
+		<p v-if="message">{{ message }}</p>
 		<m3e-button type="submit" :disabled="loading" variant="filled">
 			{{ loading ? '提交中...' : '提交' }}
 		</m3e-button>
 	</form>
-	<p v-if="message">{{ message }}</p>
 </template>
 
 <script setup>
