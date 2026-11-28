@@ -7,7 +7,7 @@ import NotFound from '@/views/404.vue'
 //路由表
 const routes = [
 	{ path: '/', component: LocalizedPage, props: { page: 'home' } }, //主页
-	{ path: '/login', component: () => import('@/views/login.vue')  },
+	{ path: '/login', component: () => import('@/views/login.vue') },
 	{ path: '/reg', component: () => import('@/views/reg.vue') },
 	{ path: '/@:username', component: () => import('@/views/profile.vue') },
 	{ path: '/profile', component: () => import('@/views/profile.vue') },

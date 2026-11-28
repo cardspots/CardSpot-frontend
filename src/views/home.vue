@@ -18,10 +18,14 @@ const bannerMobiTb = computed(() => ({
 		</div>
 		<div class="buttonGroup">
 			<RouterLink to="/reg" custom v-slot="{ navigate, href }">
-				<m3e-button variant="filled" size="medium" @click="navigate">注册</m3e-button>
+				<m3e-button variant="filled" size="medium" @click="navigate"
+					>注册</m3e-button
+				>
 			</RouterLink>
 			<RouterLink to="/login" custom v-slot="{ navigate, href }">
-				<m3e-button variant="elevated" size="medium" @click="navigate">登录</m3e-button>
+				<m3e-button variant="elevated" size="medium" @click="navigate"
+					>登录</m3e-button
+				>
 			</RouterLink>
 		</div>
 	</div>
