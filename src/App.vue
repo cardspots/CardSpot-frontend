@@ -33,7 +33,7 @@ onMounted(() => {
 				<nav-rail />
 			</div>
 
-			<main :style="mainStyle">
+			<main>
 				<div><router-view /></div>
 			</main>
 		</div>

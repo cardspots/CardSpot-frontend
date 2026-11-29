@@ -53,16 +53,19 @@ async function getMerchants() {
 	//merchants.value = ref([])
 	loading.value = true
 	try {
-		const res = await fetch(`${import.meta.env.VITE_BACKEND_URL}/sel`, {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({
-				prov: prov.value,
-				city: city.value,
-				district: district.value,
-				verify: verify.value,
-			}),
-		})
+		const res = await fetch(
+			`${import.meta.env.VITE_BACKEND_URL}/data/sel`,
+			{
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({
+					prov: prov.value,
+					city: city.value,
+					district: district.value,
+					verify: verify.value,
+				}),
+			},
+		)
 
 		const data = await res.json()
 

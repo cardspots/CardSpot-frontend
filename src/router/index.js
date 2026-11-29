@@ -10,6 +10,7 @@ const routes = [
 	{ path: '/login', component: () => import('@/views/login.vue') },
 	{ path: '/reg', component: () => import('@/views/reg.vue') },
 	{ path: '/@:username', component: () => import('@/views/profile.vue') },
+	{ path: '/insert', component: () => import('@/views/insert.vue') },
 	{ path: '/profile', component: () => import('@/views/profile.vue') },
 	{ path: '/about', component: LocalizedPage, props: { page: 'about' } }, //关于我们
 	{ path: '/license', component: () => import('@/views/license.vue') }, //使用协议
