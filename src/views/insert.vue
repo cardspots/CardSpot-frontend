@@ -23,13 +23,16 @@
 			<!--如果是，那么品牌的名字是-->
 			<m3e-form-field v-if="chain">
 				<label slot="label" for="company">连锁品牌名称</label>
-				<input id="company" v-model="SelComValue"/>
+				<input id="company" v-model="SelComValue" />
 			</m3e-form-field>
-			<m3e-autocomplete for="company" v-if="chain" @change="selectCompany($event.target.value)">
+			<m3e-autocomplete
+				for="company"
+				v-if="chain"
+				@change="selectCompany($event.target.value)"
+			>
 				<m3e-option
 					v-for="p in SelComRes.company.results"
 					:key="p.id"
-					
 					>{{ p.name }}</m3e-option
 				>
 			</m3e-autocomplete>
@@ -259,7 +262,7 @@ const SelComValue = ref('')
 
 const company_id = computed(() => {
 	const company = SelComRes.value.company.results.find(
-		p => p.name === SelComValue.value.trim()
+		(p) => p.name === SelComValue.value.trim(),
 	)
 
 	return company?.id ?? ''
@@ -269,7 +272,7 @@ function selectCompany(company) {
 	console.log('SELECT COMPANY:', company)
 
 	SelComValue.value = company
-	
+
 	console.log('设置 company_id:', company_id.value)
 }
 //从后端获取品牌list
@@ -277,9 +280,6 @@ async function getCompany() {
 	SelComMessage.value = ''
 	SelComRes.value = await request('/data/sel/company', { method: 'GET' })
 }
-
-
-
 
 // 提交后端的函数的状态
 const SumbitMessage = ref('')
@@ -289,34 +289,28 @@ async function insertMerchantSumbit() {
 	SumbitMessage.value = ''
 
 	SumbitLoading.value = true //开始让用户等待，以下代码应该要post 后端
-	console.log(
-		'name:' + name.value,
-		';company_id:' + company_id.value,
-		';输入的address:' + inputAddress.value,
-		';最终address:' + address.value,
-		';selfService:' + selfService.value,
-		';lng:' + lng.value,
-		';lat:' + lat.value,
-	)
 
 	try {
 		const result = await request(`/data/ins`, {
 			method: 'POST',
 			body: JSON.stringify({
-				name:name.value,
+				name: name.value,
 				company_id: company_id.value,
-				address:address.value,
-				selfService:selfService.value,
-				lng:lng.value,
-				lat:lat.value,
+				address: address.value,
+				prov: prov.value,
+				city: city.value,
+				district: district.value,
+				selfService: selfService.value,
+				lng: lng.value,
+				lat: lat.value,
 				turnstileToken: turnstileToken.value,
 			}),
 		})
-		if(result) {
+		if (result) {
 			SumbitLoading.value = false
 			SumbitMessage.value = '投稿成功'
 		}
-	} catch(e) {
+	} catch (e) {
 		SumbitMessage.value = e
 		SumbitLoading.value = false
 	}
