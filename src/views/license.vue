@@ -1,13 +1,15 @@
 <template>
-	<h1>Copyright 2026 HosinoNeko</h1>
 	<div class="div">
+		<h1>Copyright 2026 HosinoNeko</h1>
 		<p>
 			Licensed under the Apache License, Version 2.0 (the "License");<br />
 			you may not use this file except in compliance with the License.<br />
 			You may obtain a copy of the License at
 		</p>
 
-		<p>http://www.apache.org/licenses/LICENSE-2.0</p>
+		<a href="http://www.apache.org/licenses/LICENSE-2.0"
+			>http://www.apache.org/licenses/LICENSE-2.0</a
+		>
 
 		<p>
 			Unless required by applicable law or agreed to in writing,
@@ -21,3 +23,8 @@
 		</p>
 	</div>
 </template>
+<style scoped>
+div {
+	padding: 10px;
+}
+</style>

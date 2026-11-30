@@ -55,6 +55,7 @@ main {
 }
 .header,
 .nav-rail {
+	z-index: 100;
 	position: sticky;
 }
 .nav-rail {
