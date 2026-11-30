@@ -177,8 +177,8 @@
 					for="selfServ"
 					@change="selfService = $event.target.value"
 				>
-					<m3e-option :value="true">支持</m3e-option>
-					<m3e-option :value="false">不支持</m3e-option>
+					<m3e-option :value="1">支持</m3e-option>
+					<m3e-option :value="0">不支持</m3e-option>
 				</m3e-select>
 			</m3e-form-field>
 		</div>
@@ -255,7 +255,7 @@ const name = ref('')
 //const company_id = ref('')
 const inputAddress = ref('')
 const address = ref('')
-const selfService = ref(false)
+const selfService = ref(0)
 const lng = ref('')
 const lat = ref('')
 
