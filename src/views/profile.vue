@@ -1,5 +1,5 @@
 <script setup>
-import { useRoute, useRouter } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { ref, onMounted, computed } from 'vue'
 
 import { useDeviceType } from '@/utils/isMobie'
@@ -39,8 +39,9 @@ const avatorMobTb = computed(() => ({
 const h1MobiTb = computed(() => ({
 	fontSize: !isMobile.value ? '' : '2em',
 }))
-const tcMobiTb = computed(() => ({
-	height: !isMobile.value ? '70px' : '50px',
+const title = computed(() => ({
+	flexDirection: !isMobile.value ? 'row' : 'column',
+	justifyContent: !isMobile.value ? 'flex-start' : 'center',
 }))
 
 onMounted(getMe)
@@ -53,11 +54,15 @@ onMounted(getMe)
 				src="https://pic1.afdiancdn.com/user/9ff156e0e0c711f1a55b5254001e7c00/common/3fdf12666f1ec5553f7ed93acd1a4482_w3965_h2974_s4359.jpeg?imageView2/1/w/1500/h/400"
 				alt="banner"
 			/>
-			<div class="avatar-wrapper" :style="avatorMobTb">
-				<img
-					src="https://avatars.githubusercontent.com/u/177436503?v=4"
-					alt="avatar"
-				/>
+		</div>
+		<div class="profile">
+			<div class="title" :style="title">
+				<div class="avatar-wrapper" :style="avatorMobTb">
+					<img
+						src="https://avatars.githubusercontent.com/u/177436503?v=4"
+						alt="avatar"
+					/>
+				</div>
 				<div class="userName">
 					<h1 :style="h1MobiTb">
 						{{ usernames?.userProfile?.name }}
@@ -66,8 +71,33 @@ onMounted(getMe)
 			</div>
 		</div>
 	</div>
-	<div :style="tcMobiTb"></div>
-	{{ usernames?.myself }}
+
+	<div class="center">
+		<m3e-content-pane>
+			<h2>投稿商家</h2>
+			<p>投稿量：{{ usernames?.userAddedMerchant.length }} 份</p>
+			<m3e-list variant="segmented">
+				<router-link
+					:to="`/merchant/${p.id}`"
+					v-for="p in usernames?.userAddedMerchant"
+					custom
+					v-slot="{ navigate, href }"
+				>
+					<m3e-list-item @click="navigate" :href="href">
+						<m3e-icon slot="leading" name="person"></m3e-icon>
+						<span slot="overline">{{ p.city }}</span>
+						{{ p.name }}
+						<span slot="supporting-text">{{ p.address }}</span>
+						<span slot="trailing"
+							><!--之后可以添加热度啦、点赞数之类的--></span
+						>
+					</m3e-list-item>
+				</router-link>
+			</m3e-list>
+		</m3e-content-pane>
+	</div>
+
+	<!--{{ usernames?.myself }} 这个是用来检测是否是自己的页面，方便用来添加修改个人信息按钮-->
 </template>
 <style scoped>
 .profile-container {
@@ -90,33 +120,27 @@ onMounted(getMe)
 	display: block; /* 消除图片底部的默认白边 */
 }
 
-.avatar-wrapper {
-	position: absolute;
-	bottom: 0;
-	transform: translateY(-50%);
-
-	/* 头像尺寸：通常为 120px - 140px */
-	width: 130px;
-	height: 130px;
-
-	/* 位置：左侧距边缘 15px，往下溢出 Banner 一半 */
-	top: 30vh; /* 130px 的一半 */
-	left: 30px;
-
-	/*display*/
+.profile {
+	background-color: var(--md-sys-color-on-tertiary);
+	border-radius: 0 0 30px 30px;
+	padding: 10px;
+}
+.title {
 	display: flex;
-	flex-direction: row;
-	align-items: flex-end;
+	width: 90%;
+	margin: 0 auto;
+	align-items: center;
+}
 
+.title > .avatar-wrapper {
 	/* 白色边框和圆角 */
 	background-color: white; /* 防止透明头像透出背景 */
-	border: 4px solid white;
+	border: 3px solid white;
 	border-radius: 50%;
 	corner-shape: squircle;
 	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-	z-index: 10; /* 确保头像在最上层 */
 }
-.avatar-wrapper img {
+.title > .avatar-wrapper img {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
@@ -124,10 +148,12 @@ onMounted(getMe)
 	corner-shape: squircle;
 	display: block;
 }
-.avatar-wrapper .userName {
+.title > .userName {
 	margin-left: 20px;
 }
-.avatar-wrapper .userName h1 {
-	margin-bottom: 0;
+
+.center {
+	width: 90%;
+	margin: 0 auto;
 }
 </style>

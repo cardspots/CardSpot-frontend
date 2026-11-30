@@ -30,6 +30,12 @@ m3e-theme {
 	color: var(--md-sys-color-on-background);
 }
 
+m3e-list {
+	--m3e-segmented-list-item-container-color: var(
+		--md-sys-color-surface-container
+	);
+}
+
 h1 {
 	font-size: 2.5em;
 	margin-bottom: 0.5em;
