@@ -5,7 +5,7 @@
 		<div class="form" :style="form">
 			<!--商户名称-->
 			<m3e-form-field variant="outlined">
-				<label slot="label" for="name">商户名称</label>
+				<label slot="label" for="name">（必填）商户名称</label>
 				<input id="name" v-model="name" type="text" />
 			</m3e-form-field>
 
@@ -39,7 +39,7 @@
 
 			<!--省份-->
 			<m3e-form-field>
-				<label slot="label" for="prov-menu">省份</label>
+				<label slot="label" for="prov-menu">（必填）省份</label>
 				<input id="prov-menu" v-model="prov" />
 			</m3e-form-field>
 			<m3e-autocomplete
@@ -57,7 +57,7 @@
 
 			<!--城市-->
 			<m3e-form-field>
-				<label slot="label" for="city-menu">城市</label>
+				<label slot="label" for="city-menu">（必填）城市</label>
 				<input id="city-menu" v-model="city" />
 			</m3e-form-field>
 			<m3e-autocomplete
@@ -89,7 +89,7 @@
 
 			<!--商户地址-->
 			<m3e-form-field variant="outlined">
-				<label slot="label" for="address">地址</label>
+				<label slot="label" for="address">（必填）地址</label>
 				<input id="address" v-model="inputAddress" type="text" />
 			</m3e-form-field>
 
@@ -145,7 +145,6 @@
 import { request } from '@/utils/request'
 import { useDeviceType } from '@/utils/isMobie'
 import { useTurnstile } from '@/utils/useTurnstile.js' //cf机器人
-import { watch } from 'vue'
 
 import { ref, computed, onMounted } from 'vue'
 import { pca } from 'cn-division'
@@ -311,7 +310,7 @@ async function insertMerchantSumbit() {
 			SumbitMessage.value = '投稿成功'
 		}
 	} catch (e) {
-		SumbitMessage.value = e
+		SumbitMessage.value = e.message
 		SumbitLoading.value = false
 	}
 }
