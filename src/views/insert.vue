@@ -17,9 +17,6 @@
 		<h1>投稿</h1>
 		<h3>第一部分 - 基本信息</h3>
 		<div class="form" :style="form">
-			<div
-				style="width: 100%; height: 100px; background-color: blue"
-			></div>
 			<!--商户名称-->
 			<m3e-form-field variant="outlined">
 				<label slot="label" for="name">（必填）商户名称</label>
