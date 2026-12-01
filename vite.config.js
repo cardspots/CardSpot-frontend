@@ -8,14 +8,24 @@ import Markdown from 'unplugin-vue-markdown/vite'
 import anchor from 'markdown-it-anchor'
 import toc from 'markdown-it-toc-done-right'
 
-console.log(//后端url打在log上
-    'Backend URL:',
-    process.env.VITE_BACKEND_URL
-)
+
+//backend url
+const branch = process.env.CF_PAGES_BRANCH
+const sha = process.env.CF_PAGES_COMMIT_SHA ?? 'local'
+const backendURL = branch !== 'dev'
+    ? 'https://preview.api.cardspot.mtf.lgbt'
+    : 'https://api.cardspot.mtf.lgbt'
+
+console.log('Current branch:', branch)
+console.log('Backend URL:', backendURL)
 
 // https://vite.dev/config/
 export default defineConfig(({ command }) => {
   return {
+    define: {
+        'import.meta.env.VITE_BACKEND_URL': JSON.stringify(backendURL),
+        'import.meta.env.VITE_COMMIT_SHA': JSON.stringify(sha)
+    },
     plugins: [
       Markdown({
         include: 'src/views/**/*.md',
