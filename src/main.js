@@ -17,6 +17,8 @@ import router from './router'
 
 const app = createApp(App)
 
+console.log(import.meta.env.VITE_BACKEND_URL)
+
 // 聲明全局變量，建議使用 $ 前綴以區分普通屬性
 app.config.globalProperties.$Title = 'HosinoNeko'
 app.config.globalProperties.$HeadImageX64px =
