@@ -1,38 +1,16 @@
-# CardSpot
+# CardSpot Frontend README
 
-This template should help get you started developing with Vue 3 in Vite.
+这是[Cardspot](https://cardspot.mtf.lgbt/)的前端代码，前端的样式都在这里修改。
 
-## Recommended IDE Setup
+对于前端开发者，我就这几点要求：
+- 不准用vibeCoding，除非公认的质量好（比如A/的产品），这一点主要说的是你别让你的智障ai在pr里拉屎
+- 你自己要知道你写了什么，ai辅助不准不看就往上堆
+- src/views/insert.vue你拿不准就不准动。
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+如果你可以做到以上几点，那么你可以要求站长[HosinoNeko](https://github.com/HosinoEJ)
+- 发女装照或者腿照
 
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Compile and Minify for Production
-
-```sh
-npm run build
-```
+但是你仍然不可以
+- 要求站长无条件合并你的屎山PR
+- 羞辱站长（长得帅也不行）
+- ~~和站长做爱~~
