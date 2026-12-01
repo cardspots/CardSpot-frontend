@@ -406,7 +406,6 @@ onMounted(getCompany)
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	margin-bottom: 3000px;
 }
 .formMain > .form {
 	width: 60%;
