@@ -3,6 +3,7 @@ import { ref, computed } from 'vue'
 import { pca } from 'cn-division'
 
 import { useDeviceType } from '@/utils/isMobie'
+import { RouterLink } from 'vue-router'
 const { isMobile, isTablet } = useDeviceType()
 
 const mobileStyle = computed(() => ({
@@ -165,10 +166,18 @@ async function getMerchants() {
 				</thead>
 				<tbody>
 					<tr v-for="merchant in merchants" :key="merchant.id">
-						<td>{{ merchant.name }}</td>
+						<td>
+							<router-link :to="`/merchant/${merchant.id}`">
+								{{ merchant.name }}
+							</router-link>
+						</td>
 						<td>{{ merchant.city }} {{ merchant.district }}</td>
 						<td>{{ merchant.address }}</td>
-						<td>{{ merchant.added_user_name }}</td>
+						<td>
+							<router-link :to="`/@${merchant.added_user_name}`">
+								<p>{{ merchant.added_user_name }}</p>
+							</router-link>
+						</td>
 						<td>
 							{{
 								merchant.verify_merchant_user
@@ -227,7 +236,7 @@ async function getMerchants() {
 }
 .table-wrapper th,
 .table-wrapper td {
-	border: 1px solid #ddd;
+	/*border: 1px solid #ddd;*/
 	padding: 8px 12px;
 	text-align: center;
 	vertical-align: middle;
