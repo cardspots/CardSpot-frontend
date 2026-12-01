@@ -167,15 +167,27 @@ async function getMerchants() {
 				<tbody>
 					<tr v-for="merchant in merchants" :key="merchant.id">
 						<td>
-							<router-link :to="`/merchant/${merchant.id}`">
-								{{ merchant.name }}
+							<router-link
+								:to="`/merchant/${merchant.id}`"
+								custom
+								v-slot="{ navigate, href }"
+							>
+								<p @click="navigate" :href="href">
+									{{ merchant.name }}
+								</p>
 							</router-link>
 						</td>
 						<td>{{ merchant.city }} {{ merchant.district }}</td>
 						<td>{{ merchant.address }}</td>
 						<td>
-							<router-link :to="`/@${merchant.added_user_name}`">
-								<p>{{ merchant.added_user_name }}</p>
+							<router-link
+								:to="`/@${merchant.added_user_name}`"
+								custom
+								v-slot="{ navigate, href }"
+							>
+								<p @click="navigate" :href="href">
+									{{ merchant.added_user_name }}
+								</p>
 							</router-link>
 						</td>
 						<td>
