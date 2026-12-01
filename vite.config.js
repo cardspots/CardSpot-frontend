@@ -8,6 +8,11 @@ import Markdown from 'unplugin-vue-markdown/vite'
 import anchor from 'markdown-it-anchor'
 import toc from 'markdown-it-toc-done-right'
 
+console.log(//后端url打在log上
+    'Backend URL:',
+    process.env.VITE_BACKEND_URL
+)
+
 // https://vite.dev/config/
 export default defineConfig(({ command }) => {
   return {
