@@ -72,7 +72,7 @@
 					<m3e-icon name="loginout"></m3e-icon>
 					退出登录
 				</label>
-				<m3e-button @click="loginOut()"> 退出登录 </m3e-button>
+				<m3e-button @click="loginOut()" variant="filled"> 退出登录 </m3e-button>
 			</div>
 		</m3e-dialog>
 	</transition>
@@ -119,9 +119,10 @@ const switchContrast = (code) => {
 	CONTRAST.value = code
 }
 async function loginOut() {
-	await request('/auth/logout', {
+	const result = await request('/auth/logout', {
 		method: 'GET',
 	})
+	if (result.ok) M3eSnackbar.open("退出登录成功");
 }
 </script>
 
