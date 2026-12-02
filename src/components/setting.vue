@@ -69,20 +69,10 @@
 			</div>
 			<div class="settingGroup">
 				<label>
-					<m3e-icon name="height"></m3e-icon>
-					{{ $t('components.setting.bannerHeight') }}
+					<m3e-icon name="loginout"></m3e-icon>
+					退出登录
 				</label>
-				<m3e-segmented-button>
-					<m3e-button-segment
-						v-for="s in bannerHeight"
-						:key="s.code"
-						@click="switchBannerHeight(s.code)"
-						:checked="BANNER_HEIGHT === s.code"
-					>
-						{{ s.label }}
-					</m3e-button-segment>
-					<!-- Additional segments omitted for brevity -->
-				</m3e-segmented-button>
+				<m3e-button @click="loginOut()"> 退出登录 </m3e-button>
 			</div>
 		</m3e-dialog>
 	</transition>
@@ -90,6 +80,9 @@
 
 <script setup>
 import { useI18n } from 'vue-i18n'
+
+import { request } from '@/utils/request.js'
+
 import {
 	BgColor,
 	Schemes,
@@ -115,10 +108,6 @@ const contrast = [
 	{ code: 'medium', label: 'Medium' },
 	{ code: 'high', label: 'High' },
 ]
-const bannerHeight = [
-	{ code: 'calc(100vh - 66px)', label: 'FULL' },
-	{ code: 'calc(50vh - 66px)', label: 'HALF' },
-]
 const switchLang = (code) => {
 	locale.value = code // 切换语言
 	LANG.value = code // 触发 watch 写 cookie
@@ -129,8 +118,10 @@ const switchScheme = (code) => {
 const switchContrast = (code) => {
 	CONTRAST.value = code
 }
-const switchBannerHeight = (code) => {
-	BANNER_HEIGHT.value = code
+async function loginOut() {
+	await request('/auth/logout', {
+		method: 'GET',
+	})
 }
 </script>
 
