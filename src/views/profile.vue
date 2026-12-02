@@ -73,7 +73,27 @@ onMounted(getMe)
 	</div>
 
 	<div class="center">
-		<m3e-content-pane>
+		<m3e-callout
+			variant="tertiary"
+			v-if="
+				!usernames?.userProfile?.email_verify && usernames?.myself == 1
+			"
+		>
+			<m3e-icon slot="icon" name="info"></m3e-icon>
+			<span slot="label">注意！</span>
+			<p>你尚未验证邮箱，请点击下方按钮进行验证！</p>
+			<router-link
+				:to="'/mail-verify'"
+				custom
+				v-slot="{ navigate, href }"
+			>
+				<m3e-button @click="navigate" :href="href" variant="filled"
+					>验证邮箱</m3e-button
+				>
+			</router-link>
+		</m3e-callout>
+
+		<m3e-content-pane v-if="usernames?.myself == 1">
 			<h2>投稿商家</h2>
 			<p>投稿量：{{ usernames?.userAddedMerchant.length }} 份</p>
 			<m3e-list variant="segmented">

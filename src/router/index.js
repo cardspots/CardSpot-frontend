@@ -9,6 +9,10 @@ const routes = [
 	{ path: '/', component: LocalizedPage, props: { page: 'home' } }, //主页
 	{ path: '/login', component: () => import('@/views/login.vue') },
 	{ path: '/reg', component: () => import('@/views/reg.vue') },
+	{
+		path: '/mail-verify',
+		component: () => import('@/views/mail-verify.vue'),
+	},
 	{ path: '/@:username', component: () => import('@/views/profile.vue') },
 	{ path: '/insert', component: () => import('@/views/insert.vue') },
 	{ path: '/profile', component: () => import('@/views/profile.vue') },

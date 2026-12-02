@@ -10,11 +10,16 @@ import toc from 'markdown-it-toc-done-right'
 
 
 //backend url
-const branch = process.env.CF_PAGES_BRANCH
+const branch = process.env.CF_PAGES_BRANCH ??'local'
 const sha = process.env.CF_PAGES_COMMIT_SHA ?? 'local'
-const backendURL = branch !== 'dev'
+
+const isLocal = branch == 'local'
+  ? 'http://localhost:8787'
+  : 'https://preview.api.cardspot.mtf.lgbt'
+
+const backendURL = branch !== 'dev'&& branch !== 'local'
     ? 'https://api.cardspot.mtf.lgbt'
-    : 'https://preview.api.cardspot.mtf.lgbt'
+    : isLocal
 
 console.log('Current branch:', branch)
 console.log('Backend URL:', backendURL)
